@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ANSWER TARZAN Patrick - Magical Portfolio</title>
+
+<!-- Google Fonts & Font Awesome -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', sans-serif; }
+body { background:#121212; color:#e0e0e0; line-height:1.6; overflow-x:hidden; }
+
+/* Header */
+header {
+  background: linear-gradient(135deg, #1b0037, #3d0075);
+  color:#fff; padding:5rem 1rem 6rem; text-align:center; position:relative; overflow:hidden;
+}
+.header-content { display:flex; flex-direction:column; align-items:center; position:relative; z-index:2; }
+.profile-pic { width:130px; height:130px; border-radius:50%; border:4px solid #9b59b6; object-fit:cover; margin-bottom:1rem; transition:0.5s; }
+.profile-pic:hover { box-shadow:0 0 30px #9b59b6,0 0 60px #6a0dad; transform:scale(1.1); }
+
+header h1 { font-size:2.5rem; display:flex; align-items:center; gap:1rem; }
+header h1 i { color:#9b59b6; animation:spin 5s linear infinite; }
+header p { font-size:1.3rem; margin-top:0.5rem; }
+nav { margin-top:2rem; }
+nav a { margin:0 1rem; font-weight:600; color:#e0e0e0; transition:0.3s; }
+nav a:hover { color:#9b59b6; }
+
+/* Star particles and developer bubbles */
+#particles { position:absolute; top:0; left:0; width:100%; height:100%; z-index:1; pointer-events:none; }
+
+/* Sections */
+section { max-width:1000px; margin:3rem auto; padding:2rem; background-color:#1f1f1f; border-radius:15px; box-shadow:0 10px 25px rgba(0,0,0,0.5); }
+section h2 { margin-bottom:1rem; color:#9b59b6; font-size:2rem; text-align:center; }
+
+#about p { font-size:1.1rem; text-align:center; line-height:1.8; color:#cccccc; }
+
+/* Skills */
+.skills { display:flex; flex-wrap:wrap; gap:1rem; justify-content:center; }
+.skill { background: linear-gradient(135deg, #6a0dad, #9b59b6); padding:0.7rem 1.5rem; border-radius:50px; font-weight:600; color:#fff; display:flex; align-items:center; gap:0.5rem; cursor:pointer; position:relative; }
+.skill:hover { transform:translateY(-5px); box-shadow:0 8px 20px rgba(155,89,182,0.5); }
+.skill-card { position:absolute; bottom:70px; left:50%; transform:translateX(-50%); background:#2c2c2c; color:#fff; padding:1rem 1.5rem; border-radius:10px; min-width:200px; box-shadow:0 5px 15px rgba(155,89,182,0.5); text-align:center; font-size:0.95rem; opacity:0; pointer-events:none; transition:opacity 0.3s, transform 0.3s; z-index:10; }
+.skill.active .skill-card { opacity:1; pointer-events:auto; transform:translate(-50%,-10px); }
+
+/* Projects */
+.projects { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1.5rem; margin-top:2rem; }
+.project-card { background:#2c2c2c; padding:1.5rem; border-radius:15px; transition:transform 0.3s, box-shadow 0.3s; text-align:center; overflow:hidden; }
+.project-card img { width:100%; border-radius:10px; margin-bottom:1rem; object-fit:cover; height:180px; }
+.project-card:hover { transform:translateY(-8px); box-shadow:0 10px 25px rgba(155,89,182,0.4); }
+.project-card h3 { margin-bottom:0.5rem; color:#9b59b6; }
+.project-card p { font-size:0.95rem; color:#cccccc; }
+.project-link { display:inline-block; margin-top:0.7rem; padding:0.5rem 1rem; background:#9b59b6; color:white; border-radius:50px; font-weight:600; transition:background 0.3s, transform 0.3s; }
+.project-link:hover { background:#6a0dad; transform:translateY(-3px); }
+
+/* Contact */
+.contact { text-align:center; }
+.contact a { display:inline-flex; align-items:center; gap:0.5rem; margin:0.5rem 1rem; padding:0.7rem 1.5rem; background-color:#9b59b6; color:white; border-radius:50px; font-weight:600; transition:transform 0.3s, background 0.3s; }
+.contact a:hover { transform:translateY(-5px); background:#6a0dad; }
+
+/* Footer */
+footer { background:#1b0037; color:#aaa; text-align:center; padding:2rem 1rem; font-size:0.95rem; }
+footer a { color:#9b59b6; transition:0.3s; }
+footer a:hover { color:#6a0dad; }
+
+@keyframes spin { 0% { transform:rotate(0deg);} 100% { transform:rotate(360deg);} }
+</style>
+</head>
+<body>
+
+<header>
+  <canvas id="particles"></canvas>
+  <div class="header-content">
+    <img src="tarzan.jpg" alt="ANSWER TARZAN Patrick" class="profile-pic">
+    <h1><i class="fa-solid fa-laptop-code"></i> ANSWER TARZAN Patrick</h1>
+    <p>Software Developer | Web & App Development</p>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<section id="about">
+  <h2>About Me</h2>
+  <p>Hello! I'm ANSWER TARZAN Patrick, a passionate Software Developer building responsive web apps, APIs, and software tools. I turn ideas into functional, beautiful, and user-friendly solutions.</p>
+</section>
+
+<section id="skills">
+  <h2>Skills</h2>
+  <div class="skills">
+    <div class="skill"><i class="fab fa-html5"></i> HTML<div class="skill-card">Experienced in building semantic, responsive HTML5 pages.</div></div>
+    <div class="skill"><i class="fab fa-css3-alt"></i> CSS<div class="skill-card">Expert in styling, animations, flex/grid layouts.</div></div>
+    <div class="skill"><i class="fab fa-js-square"></i> JavaScript<div class="skill-card">Proficient in ES6+, DOM manipulation, async code.</div></div>
+    <div class="skill"><i class="fab fa-react"></i> React<div class="skill-card">Building SPAs with React, hooks, context API.</div></div>
+    <div class="skill"><i class="fab fa-node-js"></i> Node.js<div class="skill-card">Creating RESTful APIs & server-side apps.</div></div>
+    <div class="skill"><i class="fab fa-python"></i> Python<div class="skill-card">Python scripting, automation, backend services.</div></div>
+    <div class="skill"><i class="fas fa-database"></i> SQL<div class="skill-card">Database design and optimized queries.</div></div>
+  </div>
+</section>
+
+<section id="projects">
+  <h2>Projects</h2>
+  <div class="projects">
+    <div class="project-card">
+      <img src="portfolio_highres.jpg" alt="Portfolio Project">
+      <h3>Portfolio Website</h3>
+      <p>A modern, responsive personal portfolio showcasing projects and skills.</p>
+      <a href="#" class="project-link">View Project</a>
+    </div>
+    <div class="project-card">
+      <img src="taskmanager_highres.jpg" alt="Task Manager Project">
+      <h3>Task Manager App</h3>
+      <p>A full-stack web application to manage daily tasks with user authentication.</p>
+      <a href="#" class="project-link">View Project</a>
+    </div>
+    <div class="project-card">
+      <img src="api_highres.jpg" alt="API Project">
+      <h3>API Development</h3>
+      <p>RESTful APIs built with Node.js for secure data management.</p>
+      <a href="#" class="project-link">View Project</a>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Contact Me</h2>
+  <p>Get in touch via email or phone:</p>
+  <div class="contact">
+    <a href="mailto:answertarzanp@gmail.com"><i class="fa-solid fa-envelope"></i> answertarzanp@gmail.com</a>
+    <a href="tel:0792665599"><i class="fa-solid fa-phone"></i> 0792665599</a>
+    <a href="tel:0726252511"><i class="fa-solid fa-phone"></i> 0726252511</a>
+    <a href="mailto:answertarzanp@gmail.com"><i class="fab fa-github"></i> GitHub</a>
+    <a href="https://linkedin.com/in/answertarzan" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a>
+  </div>
+</section>
+
+<footer>
+  &copy; 2026 ANSWER TARZAN Patrick. All Rights Reserved | Email: <a href="mailto:answertarzanp@gmail.com">answertarzanp@gmail.com</a> | Tel: 0792665599 / 0726252511
+</footer>
+
+<script>
+// Skill card toggle
+const skills = document.querySelectorAll('.skill');
+skills.forEach(skill => {
+  skill.addEventListener('click', () => {
+    skills.forEach(s => s.classList.remove('active'));
+    skill.classList.toggle('active');
+  });
+});
+
+// Cosmic developer bubbles with comet tails
+const canvas = document.getElementById('particles');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+const icons = ['\uf13b','\uf13c','\uf3b8','\uf41b','\uf3db','\uf3e2','\uf1c0']; // FontAwesome codes
+
+const bubbles = [];
+for(let i=0;i<50;i++){
+  bubbles.push({
+    x:Math.random()*canvas.width,
+    y:Math.random()*canvas.height/2,
+    dx:(Math.random()-0.5)*1.5,
+    dy:(Math.random()-0.5)*1.5,
+    size:16+Math.random()*12,
+    angle:Math.random()*360,
+    icon:icons[Math.floor(Math.random()*icons.length)],
+    trail: []
+  });
+}
+
+function animate(){
+  ctx.fillStyle = 'rgba(18,18,18,0.4)';
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+
+  bubbles.forEach(b=>{
+    // Trail
+    b.trail.push({x:b.x,y:b.y});
+    if(b.trail.length>15) b.trail.shift();
+    for(let i=0;i<b.trail.length;i++){
+      const t = b.trail[i];
+      ctx.globalAlpha = i/b.trail.length*0.5;
+      ctx.fillStyle = '#9b59b6';
+      ctx.font = `${b.size}px FontAwesome`;
+      ctx.fillText('\uf121',t.x,t.y); // laptop-code icon
+    }
+
+    // Draw bubble
+    ctx.globalAlpha = 1;
+    ctx.save();
+    ctx.translate(b.x,b.y);
+    ctx.rotate(b.angle*Math.PI/180);
+    ctx.font = `${b.size}px FontAwesome`;
+    ctx.fillStyle = '#9b59b6';
+    ctx.fillText('\uf121',-b.size/2,b.size/2);
+    ctx.restore();
+
+    // Move
+    b.x+=b.dx;
+    b.y+=b.dy;
+    b.angle+=1;
+
+    // Bounce
+    if(b.x<0||b.x>canvas.width) b.dx*=-1;
+    if(b.y<0||b.y>canvas.height/2) b.dy*=-1;
+  });
+
+  requestAnimationFrame(animate);
+}
+animate();
+
+window.addEventListener('resize',()=>{
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+});
+</script>
+
+</body>
+</html>
